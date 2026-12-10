@@ -2,89 +2,27 @@
 <html lang="is">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Afi Æfingar</title>
 
-<style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f4f4;
-}
-
-header{
-  background:#1565c0;
-  color:white;
-  text-align:center;
-  padding:18px;
-  font-size:30px;
-  font-weight:bold;
-}
-
-.tabs{
-  display:flex;
-}
-
-.tabs button{
-  flex:1;
-  padding:15px;
-  border:none;
-  font-size:18px;
-  font-weight:bold;
-}
-
-.active{
-  background:#1565c0;
-  color:white;
-}
-
-.day{
-  display:none;
-  padding:10px;
-}
-
-.day.active{
-  display:block;
-}
-
-.exercise{
-  background:white;
-  border-radius:12px;
-  padding:15px;
-  margin:12px 0;
-  box-shadow:0 2px 6px rgba(0,0,0,0.12);
-}
-
-.exercise h3{
-  margin:0 0 10px;
-  font-size:24px;
-}
-
-.exercise p{
-  margin:0 0 10px;
-  font-size:18px;
-}
-
-a{
-  display:block;
-  text-align:center;
-  background:#1565c0;
-  color:white;
-  padding:12px;
-  border-radius:10px;
-  text-decoration:none;
-  font-size:18px;
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<header>💪 Æfingar fyrir afa</header>
+<header>
+    <h1>💪 Afi Æfingar</h1>
+</header>
+
+<div class="progress-container">
+    <div id="progressBar" class="progress-bar">0%</div>
+</div>
 
 <div class="tabs">
-<button class="tab active" onclick="showDay(1)">Dagur 1</button>
-<button class="tab" onclick="showDay(2)">Dagur 2</button>
-<button class="tab" onclick="showDay(3)">Dagur 3</button>
+    <button class="tab active" onclick="showDay(1)">Dagur 1</button>
+    <button class="tab" onclick="showDay(2)">Dagur 2</button>
+    <button class="tab" onclick="showDay(3)">Dagur 3</button>
 </div>
 
 <div id="day1" class="day active"></div>
@@ -93,83 +31,32 @@ a{
 
 <script>
 
-const days = {
+const workoutData = {
 
 1:[
-["A1","Rúlla undir il","30 sek • 3 sett","https://youtube.com/shorts/xdWWKVLjBX4"],
-["A2","Jafnvægisbelgur","30 sek • 3 sett","https://youtube.com/shorts/HF_e-P-i9mQ"],
-["A3","Mjaðma lyfta","10 • 3 sett","https://youtube.com/shorts/k4MwT1xTHMo"],
-["B1","Brjóst pressa","10 • 3 sett","https://youtube.com/shorts/nrwcQcbF9bg"],
-["B2","Axla pressa","10 • 3 sett","https://youtube.com/shorts/NXyCfejJPRk"],
-["B3","Tricep extension með hand lóð","10 • 3 sett","https://youtube.com/shorts/SFgtxZMlHV8"],
-["C1","Framstig","5 á löpp • 3 sett","https://youtube.com/shorts/1w1bDExCows"],
-["C2","Bóndaganga","20 skref • 3 sett","https://youtube.com/shorts/_iKrmRWXFHs"],
-["C3","Nára teygja","10 • 3 sett","https://youtube.com/shorts/32OcK7gGXA4"]
-],
-
-2:[
-["A1","Mjaðmaliðkun","20 • 3 sett","https://youtube.com/shorts/td1R7CWb2OY"],
-["A2","Planki","30 sek • 3 sett","https://youtube.com/shorts/uuWxRVSI5Ps"],
-["A3","Ein löpp hæll í gólf","10 • 3 sett","https://youtube.com/shorts/TGVROsZSBP0"],
-["B1","Lat pull down","10 • 3 sett","https://youtube.com/shorts/HAOFz3o-dSY"],
-["B2","Bak æfingar","10 • 3 sett","https://youtube.com/shorts/Hf8jfvxIQuo"],
-["B3","Stretch band isometric","10 sek • 3 sett","https://youtube.com/shorts/apQSGjesZcM"],
-["C1","Hnébeygja","10 • 3 sett","https://youtube.com/shorts/kMx_BBWId7c"],
-["C2","Axlaflug","10 • 3 sett","https://youtube.com/shorts/zxAaEAlGtLo"],
-["C3","Tricep extension með kapal","10 • 3 sett","https://youtube.com/shorts/vCo5Q6J3-Lw"]
-],
-
-3:[
-["A1","Hamstring liðkun","20 • 3 sett","https://youtube.com/shorts/VpqqNv9Bbsk"],
-["A2","Hip flexor rock","20 • 3 sett","https://youtube.com/shorts/52DFWyxrvlM"],
-["A3","Bicep curl á einni löpp","10 • 3 sett","https://youtube.com/shorts/v6XQn2Um-Hc"],
-["B1","Kálfa æfingar","10 • 3 sett","https://youtube.com/shorts/mKqeFxBqKK0"],
-["B2","Fluga","10 • 3 sett","https://youtube.com/shorts/2Ra-UldUnko"],
-["B3","Palla stig","10 • 3 sett","https://youtube.com/shorts/0Gj-qDHibTg"],
-["C1","Hanga","20 sek • 3 sett","https://youtube.com/shorts/BGfBYbOS2Qw"],
-["C2","Leg extension","10 • 3 sett","https://youtube.com/shorts/SvGteuRubCc"],
-["C3","Hliðar planki","20 sek • 3 sett","https://youtube.com/shorts/LQtP7ME89Ks"]
+{
+id:"A1",
+name:"Rúlla undir il",
+reps:"30 sek",
+sets:3,
+video:"https://www.youtube.com/embed/xdWWKVLjBX4"
+},
+{
+id:"A2",
+name:"Jafnvægisbelgur",
+reps:"30 sek",
+sets:3,
+video:"https://www.youtube.com/embed/HF_e-P-i9mQ"
+},
+{
+id:"A3",
+name:"Mjaðma liffta",
+reps:"10",
+sets:3,
+video:"https://www.youtube.com/embed/k4MwT1xTHMo"
+}
 ]
 
 };
 
-for(const day in days){
-
-  const container =
-  document.getElementById("day"+day);
-
-  days[day].forEach(ex => {
-
-    container.innerHTML += `
-      <div class="exercise">
-        <h3>${ex[0]} - ${ex[1]}</h3>
-        <p>${ex[2]}</p>
-        <a href="${ex[3]}" target="_blank">
-        Horfa á æfingu ▶
-        </a>
-      </div>
-    `;
-  });
-
-}
-
-function showDay(day){
-
- document.querySelectorAll('.day')
- .forEach(d=>d.classList.remove('active'));
-
- document.querySelectorAll('.tab')
- .forEach(t=>t.classList.remove('active'));
-
- document.getElementById('day'+day)
- .classList.add('active');
-
- document.querySelectorAll('.tab')[day-1]
- .classList.add('active');
-
-}
-
-</script>
-
-</body>
-</html>
+function 
