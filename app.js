@@ -1,32 +1,18 @@
-const day1Exercises = [
-["A1","Rúlla undir il","30 sek","3","xdWWKVLjBX4"],
-["A2","Jafnvægisbelgur","30 sek","3","HF_e-P-i9mQ"],
-["A3","Mjaðma liffta","10","3","k4MwT1xTHMo"],
-["B1","Brjóst pressa","10","3","nrwcQcbF9bg"],
-["B2","Axla pressa","10","3","NXyCfejJPRk"],
-["B3","Tricep extension með hand lóð","10","3","SFgtxZMlHV8"],
-["C1","Framstig","5 á löpp","3","1w1bDExCows"],
-["C2","Bóndaganga","20 skref","3","_iKrmRWXFHs"],
-["C3","Nára teygja","10","3","32OcK7gGXA4"]
-];
+function createExercise(ex){
 
-let html = "";
-
-day1Exercises.forEach(ex => {
-
-html += `
+return `
 <div class="exercise">
 
-<h2>${ex[0]} - ${ex[1]}</h2>
+<h2>${ex.id} - ${ex.name}</h2>
 
 <p class="reps">
-${ex[2]} • ${ex[3]} sett
+${ex.reps} • ${ex.sets} sett
 </p>
 
 <iframe
 width="100%"
 height="315"
-src="https://www.youtube.com/embed/${ex[4]}"
+src="https://www.youtube.com/embed/${ex.video}"
 frameborder="0"
 allowfullscreen>
 </iframe>
@@ -57,7 +43,90 @@ Klárað ✅
 
 </div>
 `;
+}
 
+const days = {
+
+1:[
+{id:"A1",name:"Rúlla undir il",reps:"30 sek",sets:"3",video:"xdWWKVLjBX4"},
+{id:"A2",name:"Jafnvægisbelgur",reps:"30 sek",sets:"3",video:"HF_e-P-i9mQ"},
+{id:"A3",name:"Mjaðma liffta",reps:"10",sets:"3",video:"k4MwT1xTHMo"},
+{id:"B1",name:"Brjóst pressa",reps:"10",sets:"3",video:"nrwcQcbF9bg"},
+{id:"B2",name:"Axla pressa",reps:"10",sets:"3",video:"NXyCfejJPRk"},
+{id:"B3",name:"Tricep extension með hand lóð",reps:"10",sets:"3",video:"SFgtxZMlHV8"},
+{id:"C1",name:"Framstig",reps:"5 á löpp",sets:"3",video:"1w1bDExCows"},
+{id:"C2",name:"Bóndaganga",reps:"20 skref",sets:"3",video:"_iKrmRWXFHs"},
+{id:"C3",name:"Nára teygja",reps:"10",sets:"3",video:"32OcK7gGXA4"}
+],
+
+2:[
+{id:"A1",name:"Mjaðmaliðkun",reps:"20",sets:"3",video:"td1R7CWb2OY"},
+{id:"A2",name:"Planki",reps:"30 sek",sets:"3",video:"uuWxRVSI5Ps"},
+{id:"A3",name:"Ein löpp hæll í gólf",reps:"10",sets:"3",video:"TGVROsZSBP0"},
+{id:"B1",name:"Lat pull down",reps:"10",sets:"3",video:"HAOFz3o-dSY"},
+{id:"B2",name:"Bak æfingar",reps:"10",sets:"3",video:"Hf8jfvxIQuo"},
+{id:"B3",name:"Stretch band isometric",reps:"10 sek",sets:"3",video:"apQSGjesZcM"},
+{id:"C1",name:"Hnébeygja",reps:"10",sets:"3",video:"kMx_BBWId7c"},
+{id:"C2",name:"Axlaflug",reps:"10",sets:"3",video:"zxAaEAlGtLo"},
+{id:"C3",name:"Tricep extension með kapal",reps:"10",sets:"3",video:"vCo5Q6J3-Lw"}
+],
+
+3:[
+{id:"A1",name:"Hamstring liðkun",reps:"20",sets:"3",video:"VpqqNv9Bbsk"},
+{id:"A2",name:"Hip flexor rock",reps:"20",sets:"3",video:"52DFWyxrvlM"},
+{id:"A3",name:"Bicep curl á einni löpp",reps:"10",sets:"3",video:"v6XQn2Um-Hc"},
+{id:"B1",name:"Kálfa æfingar",reps:"10",sets:"3",video:"mKqeFxBqKK0"},
+{id:"B2",name:"Fluga",reps:"10",sets:"3",video:"2Ra-UldUnko"},
+{id:"B3",name:"Palla stig",reps:"10",sets:"3",video:"0Gj-qDHibTg"},
+{id:"C1",name:"Hanga",reps:"20 sek",sets:"3",video:"BGfBYbOS2Qw"},
+{id:"C2",name:"Leg extension",reps:"10",sets:"3",video:"SvGteuRubCc"},
+{id:"C3",name:"Hliðar planki",reps:"20 sek",sets:"3",video:"LQtP7ME89Ks"}
+]
+
+};
+
+function renderDay(dayNumber){
+
+let html = "";
+
+days[dayNumber].forEach(ex => {
+html += createExercise(ex);
 });
 
-document.getElementById("day1").innerHTML = html;
+document.getElementById(
+"day" + dayNumber
+).innerHTML = html;
+
+}
+
+function showDay(day){
+
+document
+.querySelectorAll(".day")
+.forEach(d =>
+d.classList.remove("active")
+);
+
+document
+.querySelectorAll(".tab")
+.forEach(t =>
+t.classList.remove("active")
+);
+
+document
+.getElementById(
+"day" + day
+)
+.classList.add("active");
+
+document
+.querySelectorAll(".tab")[day-1]
+.classList.add("active");
+
+}
+
+renderDay(1);
+renderDay(2);
+renderDay(3);
+
+showDay(1);
