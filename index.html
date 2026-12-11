@@ -1,62 +1,7 @@
-<!DOCTYPE html>
-<html lang="is">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Afi Æfingar</title>
-
-<link rel="stylesheet" href="styles.css">
-</head>
-
-<body>
-
-<header>
-    <h1>💪 Afi Æfingar</h1>
-</header>
-
-<div class="progress-container">
-    <div id="progressBar" class="progress-bar">0%</div>
-</div>
-
-<div class="tabs">
-    <button class="tab active" onclick="showDay(1)">Dagur 1</button>
-    <button class="tab" onclick="showDay(2)">Dagur 2</button>
-    <button class="tab" onclick="showDay(3)">Dagur 3</button>
-</div>
-
-<div id="day1" class="day active"></div>
-<div id="day2" class="day"></div>
-<div id="day3" class="day"></div>
-
 <script>
+...
+document.getElementById("day1").innerHTML =
+workoutData[1].map(createExerciseCard).join("");
+</script>
 
-const workoutData = {
-
-1:[
-{
-id:"A1",
-name:"Rúlla undir il",
-reps:"30 sek",
-sets:3,
-video:"https://www.youtube.com/embed/xdWWKVLjBX4"
-},
-{
-id:"A2",
-name:"Jafnvægisbelgur",
-reps:"30 sek",
-sets:3,
-video:"https://www.youtube.com/embed/HF_e-P-i9mQ"
-},
-{
-id:"A3",
-name:"Mjaðma liffta",
-reps:"10",
-sets:3,
-video:"https://www.youtube.com/embed/k4MwT1xTHMo"
-}
-]
-
-};
-
-function 
+<script src="app.js"></script>
