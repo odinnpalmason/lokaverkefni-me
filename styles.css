@@ -178,3 +178,7 @@ header h1{
         font-size:18px;
     }
 }
+.done{
+    background:#22c55e !important;
+    color:white;
+}
