@@ -1,37 +1,20 @@
-function showDay(day) {
-  document.querySelectorAll('.day')
-    .forEach(d => d.classList.remove('active'));
-
-  document.querySelectorAll('.tab')
-    .forEach(t => t.classList.remove('active'));
-
-  document.getElementById('day' + day)
-    .classList.add('active');
-
-  document.querySelectorAll('.tab')[day - 1]
-    .classList.add('active');
-}
-
 document.getElementById('day1').innerHTML = `
-<div class="exercise">
-  <h2>A1 - Rúlla undir il</h2>
-  <p class="reps">30 sek • 3 sett</p>
+<div style="
+background:white;
+padding:20px;
+margin:20px;
+border-radius:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+">
+<h2>A1 - Rúlla undir il</h2>
 
-  <div class="weights">
-    <label>Sett 1 (kg)</label>
-    <input type="number">
+<p>30 sek • 3 sett</p>
 
-    <label>Sett 2 (kg)</label>
-    <input type="number">
+<input type="number" placeholder="Sett 1 kg"><br><br>
+<input type="number" placeholder="Sett 2 kg"><br><br>
+<input type="number" placeholder="Sett 3 kg"><br><br>
 
-    <label>Sett 3 (kg)</label>
-    <input type="number">
-  </div>
+<button>Klárað ✅</button>
 
-  <button class="done-btn">
-    Klárað ✅
-  </button>
 </div>
 `;
-
-showDay(1);
