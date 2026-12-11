@@ -145,3 +145,93 @@ renderDay(3);
 
 showDay(1);
 showDay(1);
+function initializeStorage() {
+
+  document.querySelectorAll("input").forEach((input, index) => {
+
+    const key = "weight_" + index;
+
+    input.value =
+      localStorage.getItem(key) || "";
+
+    input.addEventListener("input", () => {
+
+      localStorage.setItem(
+        key,
+        input.value
+      );
+
+    });
+
+  });
+
+  document.querySelectorAll(".done-btn").forEach((btn, index) => {
+
+    const key = "done_" + index;
+
+    if (localStorage.getItem(key) === "true") {
+
+      btn.classList.add("done");
+      btn.textContent = "Klárað ✅";
+
+    }
+
+    btn.addEventListener("click", () => {
+
+      btn.classList.toggle("done");
+
+      const isDone =
+        btn.classList.contains("done");
+
+      localStorage.setItem(
+        key,
+        isDone
+      );
+
+      btn.textContent =
+        isDone
+          ? "Klárað ✅"
+          : "Klára æfingu";
+
+      updateProgress();
+
+    });
+
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+
+  const total =
+    document.querySelectorAll(".done-btn")
+    .length;
+
+  const done =
+    document.querySelectorAll(".done")
+    .length;
+
+  const percent =
+    Math.round(
+      (done / total) * 100
+    );
+
+  const bar =
+    document.getElementById(
+      "progressBar"
+    );
+
+  if (bar) {
+
+    bar.style.width =
+      percent + "%";
+
+    bar.textContent =
+      percent + "%";
+
+  }
+
+}
+
+initializeStorage();
