@@ -10,7 +10,7 @@ document.getElementById('day1').innerHTML = `
 <iframe
 width="100%"
 height="315"
-src="https://www.youtube.com/embed/xdWWKVLjBX4"
+src="https://www.youtube.com/embed/kMx_BBWId7c"
 title="Rúlla undir il"
 frameborder="0"
 allowfullscreen>
