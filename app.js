@@ -1,3 +1,17 @@
+function showDay(day){
+
+  document.getElementById("day1").style.display = "none";
+  document.getElementById("day2").style.display = "none";
+  document.getElementById("day3").style.display = "none";
+
+  document.getElementById("day" + day).style.display = "block";
+
+  document.querySelectorAll(".tab")
+    .forEach(tab => tab.classList.remove("active"));
+
+  document.querySelectorAll(".tab")[day - 1]
+    .classList.add("active");
+}
 function createExercise(ex){
 
 return `
@@ -129,4 +143,5 @@ renderDay(1);
 renderDay(2);
 renderDay(3);
 
+showDay(1);
 showDay(1);
