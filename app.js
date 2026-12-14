@@ -1,3 +1,5 @@
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbx2G7fmyZ_AkQRJtbF5u-su53K7RCzwydJtyOxv0V-GdDuoRBMaVxveDbVW32twVK3P1Q/exec";
 function showDay(day){
 
   document.getElementById("day1").style.display = "none";
