@@ -236,6 +236,7 @@ function updateProgress() {
 
 }
 
+resetWeeklyProgress();
 initializeStorage();
 function sendWorkoutToGoogle(day, exercise, weights, completed) {
   const data = {
@@ -300,3 +301,29 @@ document.querySelectorAll(".done-btn").forEach(button => {
     });
   });
 });
+// VIKULEG ENDURSTILLING FRAMVINDU
+
+function getWeekKey() {
+  // Notum íslenskan tíma.
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Atlantic/Reykjavik",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(part => [part.type, part.value])
+  );
+
+  const date = new Date(Date.UTC(
+    Number(values.year),
+    Number(values.month) - 1,
+    Number(values.day)
+  ));
+
+  // Finna mánudag núverandi viku.
+  const weekday = date.getUTCDay();
+  const daysSinceMonday = (weekday + 6) % 7;
+
+  date.setUTC
