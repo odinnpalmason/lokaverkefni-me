@@ -237,3 +237,22 @@ function updateProgress() {
 }
 
 initializeStorage();
+function sendWorkoutToGoogle(day, exercise, weights, completed) {
+  const data = {
+    day: day,
+    exercise: exercise,
+    set1: weights[0] ?? "",
+    set2: weights[1] ?? "",
+    set3: weights[2] ?? "",
+    completed: completed
+  };
+
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain"
+    },
+    body: JSON.stringify(data)
+  });
+}
