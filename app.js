@@ -256,3 +256,48 @@ function sendWorkoutToGoogle(day, exercise, weights, completed) {
     body: JSON.stringify(data)
   });
 }
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbx2G7fmyZ_AkQRJtbF5u-su53K7RCzwydJtyOxv0V-GdDuoRBMaVxveDbVW32twVK3P1Q/exec";
+
+function sendExerciseToSheets(button) {
+  const card = button.closest(".exercise");
+  if (!card) return;
+
+  const dayElement = card.closest(".day");
+  const day = dayElement ? dayElement.id : "";
+
+  const exercise = card.querySelector("h2")?.textContent.trim() || "";
+  const inputs = card.querySelectorAll('input[type="number"]');
+
+  const weights = Array.from(inputs).map(input => input.value);
+
+  const data = {
+    day: day,
+    exercise: exercise,
+    set1: weights[0] || "",
+    set2: weights[1] || "",
+    set3: weights[2] || "",
+    completed: true
+  };
+
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain"
+    },
+    body: JSON.stringify(data)
+  });
+}
+document.querySelectorAll(".done-btn").forEach(button => {
+  button.addEventListener("click", function () {
+    if (this.dataset.sent === "true") return;
+
+    this.dataset.sent = "true";
+
+    sendExerciseToSheets(this).catch(error => {
+      this.dataset.sent = "false";
+      console.error("Sending mistókst:", error);
+    });
+  });
+});
