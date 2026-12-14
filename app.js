@@ -256,8 +256,7 @@ function sendWorkoutToGoogle(day, exercise, weights, completed) {
     body: JSON.stringify(data)
   });
 }
-const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbx2G7fmyZ_AkQRJtbF5u-su53K7RCzwydJtyOxv0V-GdDuoRBMaVxveDbVW32twVK3P1Q/exec";
+
 
 function sendExerciseToSheets(button) {
   const card = button.closest(".exercise");
